@@ -11,7 +11,7 @@ pipeline {
 
     environment {
         // ── Docker Hub ──
-        DOCKER_IMAGE      = 'yourdockerhubusername/crypto-ticker'
+        DOCKER_IMAGE      = 'yuvieee01/crypto-ticker'
         DOCKER_TAG        = "${BUILD_NUMBER}"
         DOCKER_CREDENTIALS = 'docker-hub-credentials'   // Jenkins credential ID
 

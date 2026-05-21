@@ -1,7 +1,7 @@
 {
   "AWSEBDockerrunVersion": "1",
   "Image": {
-    "Name": "yourdockerhubusername/crypto-ticker:latest",
+    "Name": "yuvieee01/crypto-ticker:latest",
     "Update": "true"
   },
   "Ports": [

@@ -20,7 +20,7 @@ variable "aws_region" {
 variable "ssh_key_name" {
   description = "Name of an existing EC2 Key Pair for SSH access to instances. Must be created beforehand in the AWS Console."
   type        = string
-  # No default — the caller MUST supply this value.
+  default     = "crypto-project-key"
 }
 
 # ------------------------------
@@ -59,7 +59,7 @@ variable "eb_environment_name" {
 variable "docker_image" {
   description = "Fully-qualified Docker Hub image for the FastAPI crypto ticker app. Replace the placeholder with your actual image."
   type        = string
-  default     = "yourdockerhubusername/crypto-ticker:latest"
+  default     = "yuvieee01/crypto-ticker:latest"
 }
 
 # ------------------------------
