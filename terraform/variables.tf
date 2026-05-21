@@ -20,7 +20,7 @@ variable "aws_region" {
 variable "ssh_key_name" {
   description = "Name of an existing EC2 Key Pair for SSH access to instances. Must be created beforehand in the AWS Console."
   type        = string
-  default     = "crypto-project-key"
+  default     = "crypto-devops-key"
 }
 
 # ------------------------------

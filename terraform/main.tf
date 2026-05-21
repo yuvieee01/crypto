@@ -222,7 +222,7 @@ resource "aws_elastic_beanstalk_application" "crypto_ticker" {
 resource "aws_elastic_beanstalk_environment" "crypto_ticker_env" {
   name                = var.eb_environment_name
   application         = aws_elastic_beanstalk_application.crypto_ticker.name
-  solution_stack_name = "64bit Amazon Linux 2023 v4.4.4 running Docker"
+  solution_stack_name = "64bit Amazon Linux 2023 v4.13.0 running Docker"
 
   # --- Instance type ---
   setting {
@@ -242,7 +242,7 @@ resource "aws_elastic_beanstalk_environment" "crypto_ticker_env" {
   setting {
     namespace = "aws:autoscaling:launchconfiguration"
     name      = "SecurityGroups"
-    value     = aws_security_group.eb_sg.id
+    value     = aws_security_group.eb_sg.name
   }
 
   # --- Single instance (no load balancer) ---

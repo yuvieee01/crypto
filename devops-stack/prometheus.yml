@@ -21,7 +21,7 @@ scrape_configs:
     metrics_path: "/metrics"
     scrape_interval: 15s
     static_configs:
-      - targets: ["<ELASTIC_BEANSTALK_URL>:80"]
+      - targets: ["crypto-ticker-env.eba-iviprp6n.us-east-1.elasticbeanstalk.com:80"]
 
   # ---------------------------------------------------------------------------
   # Prometheus Self-Monitoring

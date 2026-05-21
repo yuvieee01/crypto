@@ -1,5 +1,5 @@
 # ── Required ──
-ssh_key_name = "crypto-project-key"     # <-- Make sure this matches your actual key pair name!
+ssh_key_name = "crypto-devops-key"     # Your existing AWS Key Pair name
 
 # ── Optional Overrides ──
 # aws_region          = "us-east-1"
