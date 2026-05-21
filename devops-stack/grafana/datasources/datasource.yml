@@ -1,0 +1,17 @@
+# =============================================================================
+# Grafana Datasource Provisioning — Prometheus
+# =============================================================================
+# Automatically registers Prometheus as the default datasource when Grafana
+# starts for the first time.  Uses the Docker Compose service name
+# "prometheus" for DNS resolution inside the compose network.
+# =============================================================================
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy                  # Server-side proxy (Grafana backend → Prometheus)
+    url: http://prometheus:9090    # Docker DNS resolves the service name
+    isDefault: true                # Make this the default datasource for new panels
+    editable: true                 # Allow manual edits via the Grafana UI

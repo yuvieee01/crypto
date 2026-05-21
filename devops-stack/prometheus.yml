@@ -1,0 +1,33 @@
+# =============================================================================
+# Prometheus Configuration — Crypto Sentiment & Price Ticker
+# =============================================================================
+# Defines scrape targets for the crypto ticker application and Prometheus
+# self-monitoring.
+# =============================================================================
+
+global:
+  scrape_interval: 15s       # How often to scrape targets (default for all jobs)
+  evaluation_interval: 15s   # How often to evaluate recording / alerting rules
+
+scrape_configs:
+  # ---------------------------------------------------------------------------
+  # Crypto Ticker Application
+  # ---------------------------------------------------------------------------
+  # Scrapes the /metrics endpoint exposed by the Flask app running on
+  # Elastic Beanstalk.
+  # Replace <ELASTIC_BEANSTALK_URL> with your actual Elastic Beanstalk CNAME
+  # from Terraform output (e.g., crypto-ticker-env.us-east-1.elasticbeanstalk.com)
+  - job_name: "crypto-ticker"
+    metrics_path: "/metrics"
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["<ELASTIC_BEANSTALK_URL>:80"]
+
+  # ---------------------------------------------------------------------------
+  # Prometheus Self-Monitoring
+  # ---------------------------------------------------------------------------
+  # Prometheus scrapes its own /metrics endpoint so you can monitor the
+  # monitor itself (meta, but useful).
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
