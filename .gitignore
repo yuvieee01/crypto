@@ -1,2 +1,7 @@
 CA2_Crypto_accessKeys.csv
 crypto-devops-key.pem
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
