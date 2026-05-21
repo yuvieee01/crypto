@@ -1,0 +1,43 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# .dockerignore — Exclude unnecessary files from the Docker build context
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Version control
+.git
+.gitignore
+
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.egg-info
+.eggs
+dist
+build
+*.egg
+
+# Virtual environments
+venv
+.venv
+env
+
+# IDE / Editor
+.vscode
+.idea
+*.swp
+*.swo
+
+# DevOps stack (not needed in app image)
+devops-stack/
+terraform/
+Jenkinsfile
+Dockerrun.aws.json
+setup.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docs
+*.md
+!requirements.txt
